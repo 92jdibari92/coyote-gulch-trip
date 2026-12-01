@@ -25,6 +25,8 @@ interface FormData {
   transportation: string;
   dietary_restrictions: string;
   investment_tier: string;
+  gear_addon: string;
+  food_addon: string;
   anything_else: string;
 }
 
@@ -38,7 +40,8 @@ const EMPTY: FormData = {
   hoping_to_gain: "", life_connection: "", how_others_describe: "",
   brotherhood_meaning: "", rite_of_passage: "", what_you_bring: "",
   has_gear: "", transportation: "", dietary_restrictions: "",
-  investment_tier: "", anything_else: "",
+  investment_tier: "", gear_addon: "no", food_addon: "no",
+  anything_else: "",
 };
 
 const REQUIRED: (keyof FormData)[] = [
@@ -181,6 +184,40 @@ function TierCards({ value, onChange, error }: { value: string; onChange: (v: st
   );
 }
 
+const ADDON_OPTIONS = [
+  { field: "gear_addon" as const, label: "Gear Package", price: "$300", note: "Pack, shelter, sleep system, and trail essentials." },
+  { field: "food_addon" as const, label: "Food Package", price: "$300", note: "All meals and snacks for the trip, fully planned and packed." },
+];
+
+function AddonCards({ form, onToggle }: { form: FormData; onToggle: (field: "gear_addon" | "food_addon") => void }) {
+  return (
+    <div className="grid sm:grid-cols-2 gap-px bg-border">
+      {ADDON_OPTIONS.map((addon) => {
+        const active = form[addon.field] === "yes";
+        return (
+          <button
+            key={addon.field}
+            type="button"
+            onClick={() => onToggle(addon.field)}
+            className={[
+              "flex flex-col gap-2 p-6 text-left transition-all duration-150",
+              active
+                ? "bg-[#c4813d]/10 outline outline-1 outline-[#c4813d]/50"
+                : "bg-[hsl(28,20%,8%)] hover:bg-[hsl(28,20%,11%)]",
+            ].join(" ")}
+          >
+            <span className="font-display text-xl text-foreground leading-tight">{addon.label}</span>
+            <span className={`text-sm font-sans ${active ? "text-[#c4813d]" : "text-foreground/40"}`}>
+              {addon.price} {active ? "— Added" : ""}
+            </span>
+            <span className="text-foreground/30 font-sans text-xs leading-relaxed">{addon.note}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function UpcomingTripsForm() {
   const [form, setForm] = useState<FormData>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
@@ -245,6 +282,8 @@ export default function UpcomingTripsForm() {
       transportation:         form.transportation,
       dietary_restrictions:   form.dietary_restrictions   || null,
       investment_tier:        form.investment_tier,
+      gear_addon:             form.gear_addon,
+      food_addon:             form.food_addon,
       anything_else:          form.anything_else           || null,
     };
 
@@ -463,9 +502,24 @@ export default function UpcomingTripsForm() {
         </div>
       </fieldset>
 
-      {/* 06 — Anything Else */}
+      {/* 06 — Add-Ons */}
       <fieldset className="border-0 p-0 m-0">
-        <SectionHeader n="06" title="Anything Else" />
+        <SectionHeader n="06" title="Add-Ons" />
+        <div>
+          <label className={labelCls}>Would you like to add gear or food packages? {optionalNote}</label>
+          <p className="text-foreground/28 font-sans text-xs mb-4 leading-relaxed">
+            Don&apos;t let gear or food be the reason you don&apos;t go. Add either or both below.
+          </p>
+          <AddonCards
+            form={form}
+            onToggle={(field) => set(field, form[field] === "yes" ? "no" : "yes")}
+          />
+        </div>
+      </fieldset>
+
+      {/* 07 — Anything Else */}
+      <fieldset className="border-0 p-0 m-0">
+        <SectionHeader n="07" title="Anything Else" />
         <div>
           <label className={labelCls}>Anything else you want us to know {optionalNote}</label>
           <textarea name="anything_else" value={form.anything_else} onChange={onChange} rows={4} className={textareaCls} placeholder="Open floor — say whatever feels important…" />
