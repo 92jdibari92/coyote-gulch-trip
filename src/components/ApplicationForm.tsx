@@ -134,19 +134,19 @@ const TIERS = [
   {
     id: "supporter",
     label: "Supporter",
-    price: "$1,800",
+    price: "$2,800",
     note: "Helps subsidize a community spot",
   },
   {
     id: "standard",
     label: "Standard",
-    price: "$1,200",
+    price: "$1,900",
     note: "Full trip experience",
   },
   {
     id: "community",
     label: "Community",
-    price: "$600",
+    price: "$800",
     note: "Limited — need-based",
   },
 ];

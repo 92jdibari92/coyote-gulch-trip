@@ -16,21 +16,21 @@ export const metadata: Metadata = {
 const TIERS = [
   {
     label: "Supporter",
-    price: "$1,200",
+    price: "$2,200",
     body: "You have financial stability and room to give. By choosing this tier you are directly subsidizing a spot for someone who needs accessibility.",
     note: null,
     highlight: false,
   },
   {
     label: "Standard",
-    price: "$800",
+    price: "$1,500",
     body: "You can meet your needs and afford this experience without significant strain. This is the right tier for most people.",
     note: null,
     highlight: true,
   },
   {
     label: "Community",
-    price: "$400",
+    price: "$600",
     body: "You are genuinely called to this journey but financial accessibility is a real consideration right now. Limited spots available.",
     note: "Limited spots available.",
     highlight: false,
@@ -240,7 +240,7 @@ function TripSection({ trip }: { trip: Trip }) {
                 and it will never affect how you are welcomed or guided.
               </p>
               <p className="text-foreground/25 font-sans text-xs leading-relaxed border-t border-border pt-5">
-                A non-refundable deposit of $200 is required to hold your spot.
+                A non-refundable deposit of $300 is required to hold your spot.
               </p>
             </div>
           </div>

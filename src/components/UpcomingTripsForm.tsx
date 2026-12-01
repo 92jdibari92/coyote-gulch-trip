@@ -144,9 +144,9 @@ function ToggleGroup({ value, options, onChange, error }: {
 }
 
 const TIERS = [
-  { id: "supporter", label: "Supporter", price: "$1,200", note: "Helps subsidize a community spot" },
-  { id: "standard",  label: "Standard",  price: "$800",   note: "Full trip experience" },
-  { id: "community", label: "Community", price: "$400",   note: "Limited — need-based" },
+  { id: "supporter", label: "Supporter", price: "$2,200", note: "Helps subsidize a community spot" },
+  { id: "standard",  label: "Standard",  price: "$1,500", note: "Full trip experience" },
+  { id: "community", label: "Community", price: "$600",   note: "Limited — need-based" },
 ];
 
 function TierCards({ value, onChange, error }: { value: string; onChange: (v: string) => void; error?: string }) {
