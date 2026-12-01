@@ -37,6 +37,29 @@ const TIERS = [
   },
 ];
 
+const INCLUDED = [
+  {
+    n: "01",
+    title: "Guided Facilitation",
+    body: "Intentional space-holding throughout the journey — not just logistics.",
+  },
+  {
+    n: "02",
+    title: "Trail Journal & Curated Prompts",
+    body: "Designed to guide honest reflection and inner inquiry throughout the expedition.",
+  },
+  {
+    n: "03",
+    title: "Pre-Trip Preparation",
+    body: "A group vision call, logistics meeting, and gear check before you ever hit the trail.",
+  },
+  {
+    n: "04",
+    title: "Permits & Trail Logistics",
+    body: "We handle the planning. You show up ready.",
+  },
+];
+
 /* ─── Trip data ─────────────────────────────────────────────────── */
 
 interface Trip {
@@ -290,6 +313,50 @@ export default function UpcomingTripsPage() {
       {/* Trip sections */}
       <TripSection trip={BIG_BEND} />
       <TripSection trip={GUADALUPE} />
+
+      {/* What's Included */}
+      <section id="included" className="border-t border-border py-24 md:py-36 px-8 md:px-16 lg:px-24">
+        <div className="max-w-[72rem] mx-auto">
+          <div className="mb-14 max-w-2xl">
+            <p className="text-[#c4813d] text-[0.65rem] tracking-[0.35em] uppercase font-sans mb-5">
+              What&apos;s Included
+            </p>
+            <h2 className="font-display text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.05] text-foreground mb-6">
+              Every Expedition Includes.
+            </h2>
+            <p className="text-foreground/55 font-sans text-base leading-relaxed">
+              Whether you join us in Big Bend or the Guadalupes, every trip is
+              held the same way — with intention, preparation, and care.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-px bg-border mb-12">
+            {INCLUDED.map((item) => (
+              <div
+                key={item.title}
+                className="bg-[hsl(28,20%,5%)] flex flex-col gap-3 p-8 md:p-10"
+              >
+                <span className="text-[#c4813d]/40 font-mono text-xs">{item.n}</span>
+                <h3 className="font-display text-xl md:text-2xl text-foreground leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-foreground/50 font-sans text-sm leading-relaxed">
+                  {item.body}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-3 max-w-2xl border-t border-border pt-8">
+            <p className="text-[#c4813d] text-[0.65rem] tracking-[0.35em] uppercase font-sans">
+              What You Bring
+            </p>
+            <p className="text-foreground/55 font-sans text-base leading-relaxed">
+              Your gear, your food, your presence, and your willingness.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* Apply form */}
       <section
