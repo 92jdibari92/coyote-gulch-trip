@@ -76,6 +76,24 @@ const ADDONS = [
   },
 ];
 
+const PRETRIP = [
+  {
+    n: "01",
+    title: "Vision Call",
+    body: "We gather as a group before the trip — to explore why you're coming, where you are in your life, and what you're hoping to call in. This isn't orientation. It's the beginning of the work.",
+  },
+  {
+    n: "02",
+    title: "Logistics Meeting",
+    body: "Everything you need to know: gear, food, travel, and what to expect on trail. No surprises. Full clarity.",
+  },
+  {
+    n: "03",
+    title: "Gear Check",
+    body: "Bring your packed bag. We review it together — a few days before departure — so you arrive confident and ready.",
+  },
+];
+
 /* ─── Trip data ─────────────────────────────────────────────────── */
 
 interface Trip {
@@ -429,6 +447,50 @@ export default function UpcomingTripsPage() {
             </p>
             <p className="text-foreground/55 font-sans text-base leading-relaxed">
               Add either or both options in your application.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Pre-Trip Experience */}
+      <section id="pre-trip-experience" className="border-t border-border py-24 md:py-36 px-8 md:px-16 lg:px-24">
+        <div className="max-w-[72rem] mx-auto">
+          <div className="mb-14 max-w-2xl">
+            <p className="text-[#c4813d] text-[0.65rem] tracking-[0.35em] uppercase font-sans mb-5">
+              Pre-Trip Experience
+            </p>
+            <h2 className="font-display text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.05] text-foreground mb-6">
+              The Journey Starts Before the Trailhead.
+            </h2>
+            <p className="text-foreground/55 font-sans text-base leading-relaxed">
+              Every expedition includes a pre-trip experience designed to
+              build connection and prepare you, body and mind.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-3 gap-px bg-border mb-12">
+            {PRETRIP.map((item) => (
+              <div
+                key={item.title}
+                className="bg-[hsl(28,20%,5%)] flex flex-col gap-3 p-8 md:p-10"
+              >
+                <span className="text-[#c4813d]/40 font-mono text-xs">{item.n}</span>
+                <h3 className="font-display text-xl md:text-2xl text-foreground leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-foreground/50 font-sans text-sm leading-relaxed">
+                  {item.body}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-3 max-w-2xl border-t border-border pt-8">
+            <p className="text-[#c4813d] text-[0.65rem] tracking-[0.35em] uppercase font-sans">
+              Where We Meet
+            </p>
+            <p className="text-foreground/55 font-sans text-base leading-relaxed">
+              Pre-trip meetings are held in person (Austin area) or virtually.
             </p>
           </div>
         </div>
