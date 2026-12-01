@@ -10,6 +10,7 @@ import Included from "@/components/sections/Included";
 import ExperienceHolds from "@/components/sections/ExperienceHolds";
 import Guides from "@/components/sections/Guides";
 import Pricing from "@/components/sections/Pricing";
+import AddOns from "@/components/sections/AddOns";
 import ApplyForm from "@/components/sections/ApplyForm";
 import Podcast from "@/components/sections/Podcast";
 import StayInTouch from "@/components/sections/StayInTouch";
@@ -33,6 +34,7 @@ export default function CoyoteGulchPage() {
       <ExperienceHolds />
       <Guides />
       <Pricing />
+      <AddOns />
       <ApplyForm />
       <Podcast />
       <StayInTouch />

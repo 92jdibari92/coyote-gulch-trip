@@ -1,8 +1,8 @@
 const included = [
   {
     icon: "◈",
-    title: "Expert Wilderness Guide",
-    body: "An experienced backcountry guide who knows the canyon's routes, water sources, and hidden campsites.",
+    title: "Expert Wilderness Guides",
+    body: "Experienced backcountry guides who know the canyon's routes, water sources, and hidden campsites — both Wilderness First Responder (WFR) certified.",
   },
   {
     icon: "◈",
@@ -17,7 +17,7 @@ const included = [
   {
     icon: "◈",
     title: "Trail Meals",
-    body: "Each participant is responsible for their own trail food — MREs recommended.",
+    body: "Each participant is responsible for their own trail food — dehydrated meals recommended.",
   },
   {
     icon: "◈",
@@ -36,8 +36,8 @@ const included = [
   },
   {
     icon: "◈",
-    title: "Pre-Trip Coordination Call",
-    body: "A group video call 2–3 weeks before departure to align on logistics, gear, and expectations.",
+    title: "Pre-Trip Experience",
+    body: "A vision call, logistics meeting, and gear check before you ever hit the trail — so you arrive connected, clear, and ready.",
   },
 ];
 
@@ -56,8 +56,8 @@ export default function Included() {
             </h2>
           </div>
           <p className="text-foreground/45 font-sans text-base max-w-sm leading-relaxed">
-            You bring your personal gear, MREs, and your willingness to be
-            fully present. We handle the rest.
+            You bring your personal gear, dehydrated meals, and your
+            willingness to be fully present. We handle the rest.
           </p>
         </div>
 
