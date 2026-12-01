@@ -6,8 +6,8 @@ import Link from "next/link";
 
 const LINKS = [
   { label: "Coyote Gulch", href: "/trips/coyote-gulch" },
-  { label: "Guadalupe",    href: "#guadalupe"   },
   { label: "Big Bend",     href: "#big-bend"    },
+  { label: "Guadalupe",    href: "#guadalupe"   },
 ];
 
 export default function UpcomingTripsNav() {

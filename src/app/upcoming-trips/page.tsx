@@ -8,7 +8,7 @@ import StayInTouch from "@/components/sections/StayInTouch";
 export const metadata: Metadata = {
   title: "Upcoming Expeditions | Trails of Transformation",
   description:
-    "Two upcoming men's backpacking expeditions — Guadalupe Mountains December 2026 and Big Bend January 2027. Every trail is a threshold.",
+    "Two upcoming men's backpacking expeditions — Big Bend January 2027 and Guadalupe Mountains March 2027. Every trail is a threshold.",
 };
 
 /* ─── Shared tier data ──────────────────────────────────────────── */
@@ -57,7 +57,7 @@ const GUADALUPE: Trip = {
   id: "guadalupe",
   eyebrow: "Texas High Country",
   name: "Guadalupe Mountains National Park",
-  dates: "December 9–13, 2026",
+  dates: "March 17–21, 2027",
   duration: "5 Days",
   difficulty: "Moderately Challenging",
   image: "https://static.showit.co/1200/bZMhPo2tSiGVn4lH213YXA/223164/img_0489.jpg",
@@ -125,7 +125,7 @@ function TripSection({ trip }: { trip: Trip }) {
           fill
           className="object-cover"
           sizes="100vw"
-          priority={trip.id === "guadalupe"}
+          priority={trip.id === "big-bend"}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#0d0a07]/70" />
       </div>
@@ -288,8 +288,8 @@ export default function UpcomingTripsPage() {
       </section>
 
       {/* Trip sections */}
-      <TripSection trip={GUADALUPE} />
       <TripSection trip={BIG_BEND} />
+      <TripSection trip={GUADALUPE} />
 
       {/* Apply form */}
       <section
@@ -314,8 +314,8 @@ export default function UpcomingTripsPage() {
               fill this out honestly, and we will be in touch within five business days.
             </p>
             <p className="text-foreground/25 font-sans text-sm">
-              Guadalupe Mountains — December 9–13, 2026 &nbsp;·&nbsp;
-              Big Bend — January 13–17, 2027
+              Big Bend — January 13–17, 2027 &nbsp;·&nbsp;
+              Guadalupe Mountains — March 17–21, 2027
             </p>
           </div>
 
@@ -340,7 +340,7 @@ export default function UpcomingTripsPage() {
           </span>
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6">
             <Link href="/trips/coyote-gulch" className="text-foreground/25 hover:text-foreground/50 font-sans text-xs tracking-[0.2em] uppercase transition-colors duration-150">
-              Coyote Gulch 2026
+              Coyote Gulch 2027
             </Link>
             <span className="hidden sm:block text-foreground/15 text-xs">·</span>
             <span className="text-foreground/20 font-sans text-xs">
