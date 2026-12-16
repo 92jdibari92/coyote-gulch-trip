@@ -81,14 +81,15 @@ function SectionHeader({ n, title }: { n: string; title: string }) {
 }
 
 const TRIP_OPTIONS = [
-  { value: "Big Bend — March 3–7, 2027",                label: "Big Bend",             dates: "March 3–7, 2027" },
-  { value: "Guadalupe Mountains — April 21–25, 2027",   label: "Guadalupe Mountains", dates: "April 21–25, 2027" },
+  { value: "Big Bend — March 3–7, 2027",                   label: "Big Bend",              dates: "March 3–7, 2027" },
+  { value: "Guadalupe Mountains — April 21–25, 2027",      label: "Guadalupe Mountains",   dates: "April 21–25, 2027" },
+  { value: "Bob Marshall Wilderness — September 15–21, 2027", label: "Bob Marshall Wilderness", dates: "September 15–21, 2027" },
 ];
 
 function TripSelect({ value, onChange, error }: { value: string; onChange: (v: string) => void; error?: string }) {
   return (
     <div>
-      <div className="grid sm:grid-cols-2 gap-px bg-border">
+      <div className="grid sm:grid-cols-3 gap-px bg-border">
         {TRIP_OPTIONS.map((trip) => {
           const active = value === trip.value;
           return (

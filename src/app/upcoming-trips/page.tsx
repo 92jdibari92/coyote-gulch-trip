@@ -8,7 +8,7 @@ import StayInTouch from "@/components/sections/StayInTouch";
 export const metadata: Metadata = {
   title: "Upcoming Expeditions | Trails of Transformation",
   description:
-    "Two upcoming men's backpacking expeditions — Big Bend March 2027 and Guadalupe Mountains April 2027. Every trail is a threshold.",
+    "Three upcoming men's backpacking expeditions — Big Bend March 2027, Guadalupe Mountains April 2027, and the Bob Marshall Wilderness September 2027. Every trail is a threshold.",
 };
 
 /* ─── Shared tier data ──────────────────────────────────────────── */
@@ -31,6 +31,30 @@ const TIERS = [
   {
     label: "Community",
     price: "$600",
+    body: "You are genuinely called to this journey but financial accessibility is a real consideration right now. Limited spots available.",
+    note: "Limited spots available.",
+    highlight: false,
+  },
+];
+
+const BOB_MARSHALL_TIERS = [
+  {
+    label: "Supporter",
+    price: "$2,800",
+    body: "You have financial stability and room to give. By choosing this tier you are directly subsidizing a spot for someone who needs accessibility.",
+    note: null,
+    highlight: false,
+  },
+  {
+    label: "Standard",
+    price: "$1,900",
+    body: "You can meet your needs and afford this experience without significant strain. This is the right tier for most people.",
+    note: null,
+    highlight: true,
+  },
+  {
+    label: "Community",
+    price: "$800",
     body: "You are genuinely called to this journey but financial accessibility is a real consideration right now. Limited spots available.",
     note: "Limited spots available.",
     highlight: false,
@@ -108,6 +132,8 @@ interface Trip {
   description: string;
   highlights: string[];
   itinerary: string[];
+  tiers?: typeof TIERS;
+  ctaLabel?: string;
 }
 
 const GUADALUPE: Trip = {
@@ -159,6 +185,29 @@ const BIG_BEND: Trip = {
     "Breakfast at the overlook. Pack up camp at South Rim. Hike out of backcountry. Set up camp at Chisos Basin Campground. Visit the Hot Springs for a relaxing afternoon. Dinner at front country campsite.",
     "Breakfast and coffee at Chisos Basin. Pack up camp. Head back to Austin. Lunch on the way home.",
   ],
+};
+
+const BOB_MARSHALL: Trip = {
+  id: "bob-marshall",
+  eyebrow: "Continental Divide, Montana",
+  name: "Bob Marshall Wilderness",
+  dates: "September 15–21, 2027",
+  duration: "7 Days",
+  difficulty: "Challenging",
+  image: "/email-photo.JPG",
+  imageAlt: "Canyon and backcountry landscape at golden hour",
+  description:
+    "The Bob Marshall Wilderness Complex is one of the last great wild places in the Lower 48 — nearly a million and a half acres of Montana backcountry along the Continental Divide, linking into the Great Bear and Scapegoat wilderness units. Towering over it all is the Chinese Wall, a sheer limestone escarpment that anchors some of the most dramatic trail country in the Rockies. This is remote, demanding, grizzly country — unlike anything else on our calendar.",
+  highlights: [
+    "The Chinese Wall — a 1,000-foot limestone escarpment along the Continental Divide",
+    "1,700+ miles of trail through the Bob Marshall Wilderness Complex, few bailout options",
+    "Sweeping views from the Sawtooth and Lewis & Clark Ranges",
+    "The South Fork Flathead River and high alpine lakes",
+    "Remote grizzly country — strict bear-safe protocols required",
+  ],
+  tiers: BOB_MARSHALL_TIERS,
+  ctaLabel: "Join the Interest List",
+  itinerary: [],
 };
 
 /* ─── Sub-components ────────────────────────────────────────────── */
@@ -232,16 +281,23 @@ function TripSection({ trip }: { trip: Trip }) {
               <p className="text-[#c4813d] text-[0.65rem] tracking-[0.35em] uppercase font-sans mb-7">
                 Daily Itinerary
               </p>
-              <ol className="flex flex-col gap-6">
-                {trip.itinerary.map((dayText, i) => (
-                  <li key={i} className="flex gap-5">
-                    <span className="shrink-0 font-display text-[#c4813d]/50 text-sm leading-tight pt-0.5 w-10">
-                      Day {i + 1}
-                    </span>
-                    <p className="text-foreground/60 font-sans text-sm leading-relaxed">{dayText}</p>
-                  </li>
-                ))}
-              </ol>
+              {trip.itinerary.length > 0 ? (
+                <ol className="flex flex-col gap-6">
+                  {trip.itinerary.map((dayText, i) => (
+                    <li key={i} className="flex gap-5">
+                      <span className="shrink-0 font-display text-[#c4813d]/50 text-sm leading-tight pt-0.5 w-10">
+                        Day {i + 1}
+                      </span>
+                      <p className="text-foreground/60 font-sans text-sm leading-relaxed">{dayText}</p>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="text-foreground/40 font-sans text-sm leading-relaxed italic">
+                  Itinerary coming soon — we&apos;re scouting this route in
+                  person this summer before locking in the day-by-day plan.
+                </p>
+              )}
             </div>
           </div>
 
@@ -261,7 +317,7 @@ function TripSection({ trip }: { trip: Trip }) {
             </div>
 
             <div className="grid md:grid-cols-3 gap-px bg-border mb-8">
-              {TIERS.map((tier) => (
+              {(trip.tiers ?? TIERS).map((tier) => (
                 <div
                   key={tier.label}
                   className={[
@@ -300,6 +356,16 @@ function TripSection({ trip }: { trip: Trip }) {
                 A non-refundable deposit of $300 is required to hold your spot.
               </p>
             </div>
+
+            {trip.ctaLabel && (
+              <a
+                href="#apply"
+                className="inline-flex items-center gap-3 mt-8 bg-[#c4813d] hover:bg-[#d4924e] text-[#0d0905] font-sans font-semibold text-sm tracking-[0.15em] uppercase px-8 py-4 transition-all duration-300 hover:gap-5 w-fit"
+              >
+                {trip.ctaLabel}
+                <span className="text-base">→</span>
+              </a>
+            )}
           </div>
 
         </div>
@@ -347,6 +413,7 @@ export default function UpcomingTripsPage() {
       {/* Trip sections */}
       <TripSection trip={BIG_BEND} />
       <TripSection trip={GUADALUPE} />
+      <TripSection trip={BOB_MARSHALL} />
 
       {/* What's Included */}
       <section id="included" className="border-t border-border py-24 md:py-36 px-8 md:px-16 lg:px-24">
@@ -359,8 +426,9 @@ export default function UpcomingTripsPage() {
               Every Expedition Includes.
             </h2>
             <p className="text-foreground/55 font-sans text-base leading-relaxed">
-              Whether you join us in Big Bend or the Guadalupes, every trip is
-              held the same way — with intention, preparation, and care.
+              Whether you join us in Big Bend, the Guadalupes, or the Bob
+              Marshall, every trip is held the same way — with intention,
+              preparation, and care.
             </p>
           </div>
 
@@ -520,7 +588,8 @@ export default function UpcomingTripsPage() {
             </p>
             <p className="text-foreground/25 font-sans text-sm">
               Big Bend — March 3–7, 2027 &nbsp;·&nbsp;
-              Guadalupe Mountains — April 21–25, 2027
+              Guadalupe Mountains — April 21–25, 2027 &nbsp;·&nbsp;
+              Bob Marshall Wilderness — September 15–21, 2027
             </p>
           </div>
 
