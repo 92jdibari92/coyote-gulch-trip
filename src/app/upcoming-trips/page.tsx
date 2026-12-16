@@ -8,7 +8,7 @@ import StayInTouch from "@/components/sections/StayInTouch";
 export const metadata: Metadata = {
   title: "Upcoming Expeditions | Trails of Transformation",
   description:
-    "Two upcoming men's backpacking expeditions — Big Bend January 2027 and Guadalupe Mountains March 2027. Every trail is a threshold.",
+    "Two upcoming men's backpacking expeditions — Big Bend March 2027 and Guadalupe Mountains April 2027. Every trail is a threshold.",
 };
 
 /* ─── Shared tier data ──────────────────────────────────────────── */
@@ -114,7 +114,7 @@ const GUADALUPE: Trip = {
   id: "guadalupe",
   eyebrow: "Texas High Country",
   name: "Guadalupe Mountains National Park",
-  dates: "March 17–21, 2027",
+  dates: "April 21–25, 2027",
   duration: "5 Days",
   difficulty: "Moderately Challenging",
   image: "https://static.showit.co/1200/bZMhPo2tSiGVn4lH213YXA/223164/img_0489.jpg",
@@ -139,7 +139,7 @@ const BIG_BEND: Trip = {
   id: "big-bend",
   eyebrow: "Chihuahuan Desert & Chisos Mountains",
   name: "Big Bend National Park",
-  dates: "January 13–17, 2027",
+  dates: "March 3–7, 2027",
   duration: "5 Days",
   difficulty: "Moderately Challenging",
   image: "https://static.showit.co/1200/_yWY7T1_QAWIR9J8aixPYg/223164/img_6556_2.jpg",
@@ -519,8 +519,8 @@ export default function UpcomingTripsPage() {
               fill this out honestly, and we will be in touch within five business days.
             </p>
             <p className="text-foreground/25 font-sans text-sm">
-              Big Bend — January 13–17, 2027 &nbsp;·&nbsp;
-              Guadalupe Mountains — March 17–21, 2027
+              Big Bend — March 3–7, 2027 &nbsp;·&nbsp;
+              Guadalupe Mountains — April 21–25, 2027
             </p>
           </div>
 

@@ -81,8 +81,8 @@ function SectionHeader({ n, title }: { n: string; title: string }) {
 }
 
 const TRIP_OPTIONS = [
-  { value: "Big Bend — January 13–17, 2027",            label: "Big Bend",             dates: "January 13–17, 2027" },
-  { value: "Guadalupe Mountains — March 17–21, 2027",   label: "Guadalupe Mountains", dates: "March 17–21, 2027" },
+  { value: "Big Bend — March 3–7, 2027",                label: "Big Bend",             dates: "March 3–7, 2027" },
+  { value: "Guadalupe Mountains — April 21–25, 2027",   label: "Guadalupe Mountains", dates: "April 21–25, 2027" },
 ];
 
 function TripSelect({ value, onChange, error }: { value: string; onChange: (v: string) => void; error?: string }) {
