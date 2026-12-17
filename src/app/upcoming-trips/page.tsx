@@ -8,7 +8,7 @@ import StayInTouch from "@/components/sections/StayInTouch";
 export const metadata: Metadata = {
   title: "Upcoming Expeditions | Trails of Transformation",
   description:
-    "Three upcoming men's backpacking expeditions — Big Bend March 2027, Guadalupe Mountains April 2027, and the Bob Marshall Wilderness September 2027. Every trail is a threshold.",
+    "Four upcoming men's backpacking expeditions — Big Bend March 2027, Guadalupe Mountains April 2027, the Bob Marshall Wilderness September 2027, and Coyote Gulch November 2027. Every trail is a threshold.",
 };
 
 /* ─── Shared tier data ──────────────────────────────────────────── */
@@ -37,7 +37,7 @@ const TIERS = [
   },
 ];
 
-const BOB_MARSHALL_TIERS = [
+const COYOTE_GULCH_TIERS = [
   {
     label: "Supporter",
     price: "$2,800",
@@ -134,6 +134,7 @@ interface Trip {
   itinerary: string[];
   tiers?: typeof TIERS;
   ctaLabel?: string;
+  itineraryNote?: string;
 }
 
 const GUADALUPE: Trip = {
@@ -205,9 +206,32 @@ const BOB_MARSHALL: Trip = {
     "The South Fork Flathead River and high alpine lakes",
     "Remote grizzly country — strict bear-safe protocols required",
   ],
-  tiers: BOB_MARSHALL_TIERS,
+  tiers: COYOTE_GULCH_TIERS,
   ctaLabel: "Join the Interest List",
   itinerary: [],
+};
+
+const COYOTE_GULCH: Trip = {
+  id: "coyote-gulch",
+  eyebrow: "Grand Staircase–Escalante, Utah",
+  name: "Coyote Gulch",
+  dates: "November 6–13, 2027",
+  duration: "7 Days",
+  difficulty: "Very Challenging",
+  image: "/hero.jpeg",
+  imageAlt: "Coyote Gulch canyon landscape",
+  description:
+    "Coyote Gulch isn't a hike — it's an immersion into one of the most dramatic landscapes on the continent. Sandstone walls rise 200 feet on either side, slot canyon passages narrow barely wide enough for a pack, and the silence is so complete you'll hear your own heartbeat. We go in November, after the crowds and before winter closes the canyon — cold mornings, warm afternoons, and nights that belong entirely to the stars.",
+  highlights: [
+    "Jacob Hamblin Arch — one of the largest natural arches on earth",
+    "Slot canyon narrows carved by ten million years of water and wind",
+    "Zero light-pollution skies, 2,000 miles from the nearest city glare",
+    "Crossing the Escalante River at the canyon's heart",
+  ],
+  tiers: COYOTE_GULCH_TIERS,
+  itinerary: [],
+  itineraryNote:
+    "Your full day-by-day itinerary, topo maps, and water source intel are sent directly to you four weeks before departure.",
 };
 
 /* ─── Sub-components ────────────────────────────────────────────── */
@@ -294,8 +318,8 @@ function TripSection({ trip }: { trip: Trip }) {
                 </ol>
               ) : (
                 <p className="text-foreground/40 font-sans text-sm leading-relaxed italic">
-                  Itinerary coming soon — we&apos;re scouting this route in
-                  person this summer before locking in the day-by-day plan.
+                  {trip.itineraryNote ??
+                    "Itinerary coming soon — we're scouting this route in person this summer before locking in the day-by-day plan."}
                 </p>
               )}
             </div>
@@ -414,6 +438,7 @@ export default function UpcomingTripsPage() {
       <TripSection trip={BIG_BEND} />
       <TripSection trip={GUADALUPE} />
       <TripSection trip={BOB_MARSHALL} />
+      <TripSection trip={COYOTE_GULCH} />
 
       {/* What's Included */}
       <section id="included" className="border-t border-border py-24 md:py-36 px-8 md:px-16 lg:px-24">
@@ -426,9 +451,9 @@ export default function UpcomingTripsPage() {
               Every Expedition Includes.
             </h2>
             <p className="text-foreground/55 font-sans text-base leading-relaxed">
-              Whether you join us in Big Bend, the Guadalupes, or the Bob
-              Marshall, every trip is held the same way — with intention,
-              preparation, and care.
+              Whether you join us in Big Bend, the Guadalupes, the Bob
+              Marshall, or Coyote Gulch, every trip is held the same way —
+              with intention, preparation, and care.
             </p>
           </div>
 
@@ -589,7 +614,8 @@ export default function UpcomingTripsPage() {
             <p className="text-foreground/25 font-sans text-sm">
               Big Bend — March 3–7, 2027 &nbsp;·&nbsp;
               Guadalupe Mountains — April 21–25, 2027 &nbsp;·&nbsp;
-              Bob Marshall Wilderness — September 15–21, 2027
+              Bob Marshall Wilderness — September 15–21, 2027 &nbsp;·&nbsp;
+              Coyote Gulch — November 6–13, 2027
             </p>
           </div>
 
