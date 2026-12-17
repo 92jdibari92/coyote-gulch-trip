@@ -160,6 +160,7 @@ const GUADALUPE: Trip = {
     "Backcountry hiking along the Tejas Trail and Guadalupe Peak Trail. 7–8 mile day. Hike up to Guadalupe Peak for dinner and sunset. Night hike back to camp.",
     "Early morning sunrise at Guadalupe Peak with breakfast and coffee OR breakfast at camp then pack up. Hike out about 4–5 miles to Pine Springs Visitor Center. Travel day back home.",
   ],
+  ctaLabel: "Apply Now",
 };
 
 const BIG_BEND: Trip = {
@@ -186,6 +187,7 @@ const BIG_BEND: Trip = {
     "Breakfast at the overlook. Pack up camp at South Rim. Hike out of backcountry. Set up camp at Chisos Basin Campground. Visit the Hot Springs for a relaxing afternoon. Dinner at front country campsite.",
     "Breakfast and coffee at Chisos Basin. Pack up camp. Head back to Austin. Lunch on the way home.",
   ],
+  ctaLabel: "Apply Now",
 };
 
 const BOB_MARSHALL: Trip = {
@@ -232,6 +234,7 @@ const COYOTE_GULCH: Trip = {
   itinerary: [],
   itineraryNote:
     "Your full day-by-day itinerary, topo maps, and water source intel are sent directly to you four weeks before departure.",
+  ctaLabel: "Apply Now",
 };
 
 /* ─── Sub-components ────────────────────────────────────────────── */
