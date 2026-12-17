@@ -148,17 +148,29 @@ function ToggleGroup({ value, options, onChange, error }: {
   );
 }
 
-const TIERS = [
+const STANDARD_TIERS = [
   { id: "supporter", label: "Supporter", price: "$2,200", note: "Helps subsidize a community spot" },
   { id: "standard",  label: "Standard",  price: "$1,500", note: "Full trip experience" },
   { id: "community", label: "Community", price: "$600",   note: "Limited — need-based" },
 ];
 
-function TierCards({ value, onChange, error }: { value: string; onChange: (v: string) => void; error?: string }) {
+const PREMIUM_TIERS = [
+  { id: "supporter", label: "Supporter", price: "$2,800", note: "Helps subsidize a community spot" },
+  { id: "standard",  label: "Standard",  price: "$1,900", note: "Full trip experience" },
+  { id: "community", label: "Community", price: "$800",   note: "Limited — need-based" },
+];
+
+function tiersForTrip(tripName: string) {
+  return tripName.startsWith("Bob Marshall") || tripName.startsWith("Coyote Gulch")
+    ? PREMIUM_TIERS
+    : STANDARD_TIERS;
+}
+
+function TierCards({ tiers, value, onChange, error }: { tiers: typeof STANDARD_TIERS; value: string; onChange: (v: string) => void; error?: string }) {
   return (
     <div>
       <div className="grid sm:grid-cols-3 gap-px bg-border">
-        {TIERS.map((tier) => {
+        {tiers.map((tier) => {
           const active = value === tier.id;
           return (
             <button
@@ -499,7 +511,7 @@ export default function UpcomingTripsForm() {
             <p className="text-foreground/28 font-sans text-xs mb-4 leading-relaxed">
               Choose the tier that fits your situation. Community spots are limited and reviewed on a case-by-case basis.
             </p>
-            <TierCards value={form.investment_tier} onChange={(v) => set("investment_tier", v)} error={errors.investment_tier} />
+            <TierCards tiers={tiersForTrip(form.trip_name)} value={form.investment_tier} onChange={(v) => set("investment_tier", v)} error={errors.investment_tier} />
           </div>
         </div>
       </fieldset>
