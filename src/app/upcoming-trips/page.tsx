@@ -167,7 +167,7 @@ const BIG_BEND: Trip = {
   id: "big-bend",
   eyebrow: "Chihuahuan Desert & Chisos Mountains",
   name: "Big Bend National Park",
-  dates: "March 3–7, 2027",
+  dates: "March 2–6, 2027",
   duration: "5 Days",
   difficulty: "Moderately Challenging",
   image: "https://static.showit.co/1200/_yWY7T1_QAWIR9J8aixPYg/223164/img_6556_2.jpg",
@@ -615,7 +615,7 @@ export default function UpcomingTripsPage() {
               fill this out honestly, and we will be in touch within five business days.
             </p>
             <p className="text-foreground/25 font-sans text-sm">
-              Big Bend — March 3–7, 2027 &nbsp;·&nbsp;
+              Big Bend — March 2–6, 2027 &nbsp;·&nbsp;
               Guadalupe Mountains — April 21–25, 2027 &nbsp;·&nbsp;
               Bob Marshall Wilderness — September 15–21, 2027 &nbsp;·&nbsp;
               Coyote Gulch — November 6–13, 2027

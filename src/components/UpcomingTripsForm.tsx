@@ -81,7 +81,7 @@ function SectionHeader({ n, title }: { n: string; title: string }) {
 }
 
 const TRIP_OPTIONS = [
-  { value: "Big Bend — March 3–7, 2027",                      label: "Big Bend",               dates: "March 3–7, 2027" },
+  { value: "Big Bend — March 2–6, 2027",                      label: "Big Bend",               dates: "March 2–6, 2027" },
   { value: "Guadalupe Mountains — April 21–25, 2027",         label: "Guadalupe Mountains",    dates: "April 21–25, 2027" },
   { value: "Bob Marshall Wilderness — September 15–21, 2027", label: "Bob Marshall Wilderness", dates: "September 15–21, 2027" },
   { value: "Coyote Gulch — November 6–13, 2027",              label: "Coyote Gulch",           dates: "November 6–13, 2027" },
