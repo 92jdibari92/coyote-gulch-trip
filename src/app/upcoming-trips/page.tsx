@@ -141,7 +141,7 @@ const GUADALUPE: Trip = {
   id: "guadalupe",
   eyebrow: "Texas High Country",
   name: "Guadalupe Mountains National Park",
-  dates: "April 21–25, 2027",
+  dates: "April 7–11, 2027",
   duration: "5 Days",
   difficulty: "Moderately Challenging",
   image: "https://static.showit.co/1200/bZMhPo2tSiGVn4lH213YXA/223164/img_0489.jpg",
@@ -616,7 +616,7 @@ export default function UpcomingTripsPage() {
             </p>
             <p className="text-foreground/25 font-sans text-sm">
               Big Bend — March 2–6, 2027 &nbsp;·&nbsp;
-              Guadalupe Mountains — April 21–25, 2027 &nbsp;·&nbsp;
+              Guadalupe Mountains — April 7–11, 2027 &nbsp;·&nbsp;
               Bob Marshall Wilderness — September 15–21, 2027 &nbsp;·&nbsp;
               Coyote Gulch — November 6–13, 2027
             </p>
