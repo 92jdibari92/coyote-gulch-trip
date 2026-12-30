@@ -44,7 +44,7 @@ const EMPTY: FormData = {
   anything_else: "",
 };
 
-const REQUIRED: (keyof FormData)[] = [
+const FULL_REQUIRED: (keyof FormData)[] = [
   "trip_name",
   "full_name", "age", "city_state", "email", "phone", "heard_about_us",
   "fitness_level", "backpacking_experience", "mileage_comfortable",
@@ -52,6 +52,14 @@ const REQUIRED: (keyof FormData)[] = [
   "how_others_describe", "brotherhood_meaning", "rite_of_passage", "what_you_bring",
   "has_gear", "transportation", "investment_tier",
 ];
+
+const INTEREST_REQUIRED: (keyof FormData)[] = [
+  "trip_name", "full_name", "email", "phone", "city_state",
+];
+
+function isInterestTrip(tripName: string) {
+  return tripName.startsWith("Mount Hood") || tripName.startsWith("Canyonlands");
+}
 
 const inputCls = [
   "w-full bg-[hsl(28,20%,8%)] border border-border text-foreground",
@@ -85,12 +93,14 @@ const TRIP_OPTIONS = [
   { value: "Guadalupe Mountains — April 7–11, 2027",          label: "Guadalupe Mountains",    dates: "April 7–11, 2027" },
   { value: "Bob Marshall Wilderness — September 15–21, 2027", label: "Bob Marshall Wilderness", dates: "September 15–21, 2027" },
   { value: "Coyote Gulch — November 6–13, 2027",              label: "Coyote Gulch",           dates: "November 6–13, 2027" },
+  { value: "Mount Hood — Timberline Trail (Tentative)",       label: "Mount Hood",             dates: "Summer 2027 (Tentative)" },
+  { value: "Canyonlands — The Needles (Tentative)",           label: "Canyonlands",            dates: "Fall 2027 (Tentative)" },
 ];
 
 function TripSelect({ value, onChange, error }: { value: string; onChange: (v: string) => void; error?: string }) {
   return (
     <div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border">
         {TRIP_OPTIONS.map((trip) => {
           const active = value === trip.value;
           return (
@@ -248,9 +258,12 @@ export default function UpcomingTripsForm() {
     set(e.target.name as keyof FormData, e.target.value);
   }
 
+  const interest = isInterestTrip(form.trip_name);
+
   function validate(): Errors {
     const e: Errors = {};
-    for (const field of REQUIRED) {
+    const required = isInterestTrip(form.trip_name) ? INTEREST_REQUIRED : FULL_REQUIRED;
+    for (const field of required) {
       if (!form[field].trim()) e[field] = "This field is required.";
     }
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
@@ -273,33 +286,42 @@ export default function UpcomingTripsForm() {
     setLoading(true);
     setServerError(null);
 
-    const payload = {
-      trip_name:              form.trip_name,
-      full_name:              form.full_name,
-      age:                    form.age,
-      city_state:             form.city_state,
-      email:                  form.email,
-      phone:                  form.phone,
-      heard_about_us:         form.heard_about_us,
-      fitness_level:          form.fitness_level,
-      backpacking_experience: form.backpacking_experience,
-      mileage_comfortable:    form.mileage_comfortable,
-      physical_limitations:   form.physical_limitations   || null,
-      what_drew_you:          form.what_drew_you,
-      hoping_to_gain:         form.hoping_to_gain,
-      life_connection:        form.life_connection,
-      how_others_describe:    form.how_others_describe,
-      brotherhood_meaning:    form.brotherhood_meaning,
-      rite_of_passage:        form.rite_of_passage,
-      what_you_bring:         form.what_you_bring,
-      has_gear:               form.has_gear,
-      transportation:         form.transportation,
-      dietary_restrictions:   form.dietary_restrictions   || null,
-      investment_tier:        form.investment_tier,
-      gear_addon:             form.gear_addon,
-      food_addon:             form.food_addon,
-      anything_else:          form.anything_else           || null,
-    };
+    const payload = interest
+      ? {
+          trip_name:    form.trip_name,
+          full_name:    form.full_name,
+          city_state:   form.city_state,
+          email:        form.email,
+          phone:        form.phone,
+          anything_else: form.anything_else || null,
+        }
+      : {
+          trip_name:              form.trip_name,
+          full_name:              form.full_name,
+          age:                    form.age,
+          city_state:             form.city_state,
+          email:                  form.email,
+          phone:                  form.phone,
+          heard_about_us:         form.heard_about_us,
+          fitness_level:          form.fitness_level,
+          backpacking_experience: form.backpacking_experience,
+          mileage_comfortable:    form.mileage_comfortable,
+          physical_limitations:   form.physical_limitations   || null,
+          what_drew_you:          form.what_drew_you,
+          hoping_to_gain:         form.hoping_to_gain,
+          life_connection:        form.life_connection,
+          how_others_describe:    form.how_others_describe,
+          brotherhood_meaning:    form.brotherhood_meaning,
+          rite_of_passage:        form.rite_of_passage,
+          what_you_bring:         form.what_you_bring,
+          has_gear:               form.has_gear,
+          transportation:         form.transportation,
+          dietary_restrictions:   form.dietary_restrictions   || null,
+          investment_tier:        form.investment_tier,
+          gear_addon:             form.gear_addon,
+          food_addon:             form.food_addon,
+          anything_else:          form.anything_else           || null,
+        };
 
     try {
       const res = await fetch("/api/apply", {
@@ -326,9 +348,13 @@ export default function UpcomingTripsForm() {
   if (submitted) {
     return (
       <div className="border-l-2 border-[#c4813d] pl-8 py-4 max-w-xl">
-        <h3 className="font-display text-3xl text-foreground mb-5">Your application has been received.</h3>
+        <h3 className="font-display text-3xl text-foreground mb-5">
+          {interest ? "You're on the interest list." : "Your application has been received."}
+        </h3>
         <p className="text-foreground/55 font-sans text-base leading-relaxed">
-          We will review it personally and be in touch within 5 business days.
+          {interest
+            ? "We'll reach out as soon as this trip is scouted and confirmed."
+            : "We will review it personally and be in touch within 5 business days."}
         </p>
       </div>
     );
@@ -346,6 +372,50 @@ export default function UpcomingTripsForm() {
         </div>
       </fieldset>
 
+      {interest && (
+        <fieldset className="border-0 p-0 m-0">
+          <SectionHeader n="01" title="Your Info" />
+          <p className="text-foreground/28 font-sans text-xs mb-6 leading-relaxed">
+            This trip isn&apos;t confirmed yet, so we just need a few details
+            to reach you when it is.
+          </p>
+          <div className="flex flex-col gap-6">
+            <div className="grid sm:grid-cols-2 gap-6">
+              <div data-has-error={errors.full_name ? "true" : undefined}>
+                <label className={labelCls}>Full Name *</label>
+                <input name="full_name" value={form.full_name} onChange={onChange} className={inputCls} placeholder="John Muir" />
+                {errors.full_name && <p className={errCls}>{errors.full_name}</p>}
+              </div>
+              <div data-has-error={errors.city_state ? "true" : undefined}>
+                <label className={labelCls}>City & State *</label>
+                <input name="city_state" value={form.city_state} onChange={onChange} className={inputCls} placeholder="Denver, CO" />
+                {errors.city_state && <p className={errCls}>{errors.city_state}</p>}
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-6">
+              <div data-has-error={errors.email ? "true" : undefined}>
+                <label className={labelCls}>Email *</label>
+                <input name="email" type="email" value={form.email} onChange={onChange} className={inputCls} placeholder="john@example.com" />
+                {errors.email && <p className={errCls}>{errors.email}</p>}
+              </div>
+              <div data-has-error={errors.phone ? "true" : undefined}>
+                <label className={labelCls}>Phone *</label>
+                <input name="phone" type="tel" value={form.phone} onChange={onChange} className={inputCls} placeholder="+1 (555) 000-0000" />
+                {errors.phone && <p className={errCls}>{errors.phone}</p>}
+              </div>
+            </div>
+
+            <div>
+              <label className={labelCls}>Anything you want us to know {optionalNote}</label>
+              <textarea name="anything_else" value={form.anything_else} onChange={onChange} rows={4} className={textareaCls} placeholder="What draws you to this trip, questions you have, scheduling constraints…" />
+            </div>
+          </div>
+        </fieldset>
+      )}
+
+      {!interest && (
+      <>
       {/* 01 — The Basics */}
       <fieldset className="border-0 p-0 m-0">
         <SectionHeader n="01" title="The Basics" />
@@ -539,6 +609,8 @@ export default function UpcomingTripsForm() {
           <textarea name="anything_else" value={form.anything_else} onChange={onChange} rows={4} className={textareaCls} placeholder="Open floor — say whatever feels important…" />
         </div>
       </fieldset>
+      </>
+      )}
 
       {serverError && (
         <p className="border border-red-400/20 text-red-400/65 font-sans text-sm px-4 py-3 leading-relaxed">
@@ -552,11 +624,13 @@ export default function UpcomingTripsForm() {
           disabled={loading}
           className="w-full bg-[#c4813d] hover:bg-[#d4924e] disabled:opacity-50 disabled:cursor-not-allowed text-[#0d0905] font-sans font-semibold text-sm tracking-[0.15em] uppercase px-8 py-5 transition-all duration-300 flex items-center justify-center gap-3"
         >
-          {loading ? "Submitting…" : "Submit Application"}
+          {loading ? "Submitting…" : interest ? "Join the Interest List" : "Submit Application"}
           {!loading && <span className="text-base">→</span>}
         </button>
         <p className="text-foreground/20 font-sans text-xs text-center leading-relaxed">
-          No deposit required to apply. We review every submission personally.
+          {interest
+            ? "No commitment — we'll only reach out once this trip is confirmed."
+            : "No deposit required to apply. We review every submission personally."}
         </p>
       </div>
     </form>

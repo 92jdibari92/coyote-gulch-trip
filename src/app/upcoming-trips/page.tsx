@@ -118,6 +118,29 @@ const PRETRIP = [
   },
 ];
 
+const EXPLORING_NEXT = [
+  {
+    id: "mount-hood",
+    eyebrow: "Pacific Northwest, Oregon",
+    name: "Mount Hood — Timberline Trail",
+    season: "Summer 2027 — Likely August",
+    duration: "7 Days",
+    distance: "~40 Miles",
+    description:
+      "A full circumnavigation of Mount Hood via the Timberline Trail — glacier-fed river crossings, alpine meadows, and a mountain that never leaves your sightline for forty miles.",
+  },
+  {
+    id: "canyonlands",
+    eyebrow: "Needles District, Utah",
+    name: "Canyonlands — The Needles",
+    season: "Fall 2027 — Likely October",
+    duration: "7 Days",
+    distance: "~40 Miles",
+    description:
+      "Forty miles through red rock spires and hidden canyons in one of the quietest, least-traveled corners of the Utah desert.",
+  },
+];
+
 /* ─── Trip data ─────────────────────────────────────────────────── */
 
 interface Trip {
@@ -443,6 +466,61 @@ export default function UpcomingTripsPage() {
       <TripSection trip={BOB_MARSHALL} />
       <TripSection trip={COYOTE_GULCH} />
 
+      {/* Exploring Next */}
+      <section id="exploring-next" className="border-t border-border py-24 md:py-36 px-8 md:px-16 lg:px-24">
+        <div className="max-w-[72rem] mx-auto">
+          <div className="mb-14 max-w-2xl">
+            <p className="text-[#c4813d] text-[0.65rem] tracking-[0.35em] uppercase font-sans mb-5">
+              Exploring Next
+            </p>
+            <h2 className="font-display text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.05] text-foreground mb-6">
+              Two More Trails on the Horizon.
+            </h2>
+            <p className="text-foreground/55 font-sans text-base leading-relaxed">
+              These trips are tentative. Nothing is locked in until we have
+              scouted the route ourselves and heard from enough men that the
+              timing is right. If either calls to you, join the interest list
+              below — it directly shapes whether, when, and how these trips
+              come together.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-px bg-border">
+            {EXPLORING_NEXT.map((trip) => (
+              <div
+                key={trip.id}
+                className="bg-[hsl(28,20%,5%)] flex flex-col gap-5 p-8 md:p-10"
+              >
+                <p className="text-[#c4813d] text-[0.65rem] tracking-[0.35em] uppercase font-sans">
+                  {trip.eyebrow}
+                </p>
+                <h3 className="font-display text-2xl md:text-3xl text-foreground leading-snug">
+                  {trip.name}
+                </h3>
+                <div className="flex flex-wrap gap-3">
+                  <MetaChip label={trip.season} />
+                  <MetaChip label={trip.duration} />
+                  <MetaChip label={trip.distance} />
+                </div>
+                <p className="text-foreground/50 font-sans text-sm leading-relaxed flex-1">
+                  {trip.description}
+                </p>
+                <p className="text-foreground/30 font-sans text-xs italic">
+                  Tentative — pending scouting and confirmed interest.
+                </p>
+                <a
+                  href="#apply"
+                  className="inline-flex items-center gap-3 mt-2 bg-[#c4813d] hover:bg-[#d4924e] text-[#0d0905] font-sans font-semibold text-sm tracking-[0.15em] uppercase px-8 py-4 transition-all duration-300 hover:gap-5 w-fit"
+                >
+                  Join the Interest List
+                  <span className="text-base">→</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* What's Included */}
       <section id="included" className="border-t border-border py-24 md:py-36 px-8 md:px-16 lg:px-24">
         <div className="max-w-[72rem] mx-auto">
@@ -613,12 +691,17 @@ export default function UpcomingTripsPage() {
             <p className="text-foreground/45 font-sans text-base leading-relaxed max-w-lg mb-4">
               Applications are reviewed personally. Select the trip you are applying for,
               fill this out honestly, and we will be in touch within five business days.
+              Mount Hood and Canyonlands are still tentative, so selecting
+              either opens a short interest form instead of the full
+              application.
             </p>
             <p className="text-foreground/25 font-sans text-sm">
               Big Bend — March 2–6, 2027 &nbsp;·&nbsp;
               Guadalupe Mountains — April 7–11, 2027 &nbsp;·&nbsp;
               Bob Marshall Wilderness — September 15–21, 2027 &nbsp;·&nbsp;
-              Coyote Gulch — November 6–13, 2027
+              Coyote Gulch — November 6–13, 2027 &nbsp;·&nbsp;
+              Mount Hood — Summer 2027 (Tentative) &nbsp;·&nbsp;
+              Canyonlands — Fall 2027 (Tentative)
             </p>
           </div>
 
